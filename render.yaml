@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: zahra-whatsapp-gateway
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        value: zahra-secret-2026
+      - key: AUTH_DIR
+        value: /data/auth_info
+    disk:
+      name: wa-auth-data
+      mountPath: /data
+      sizeGB: 1
